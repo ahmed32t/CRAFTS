@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* CRAFTS — warm ivory, cream, soft beige, champagne, dusty rose & muted gold */
+    --background: 36 33% 97%;       /* Warm ivory #FAF7F2 */
+    --foreground: 26 20% 15%;       /* Deep espresso ink #2E251F */
+    --card: 36 40% 99%;             /* Crisp cream white */
+    --card-foreground: 26 20% 15%;
+    --popover: 36 40% 99%;
+    --popover-foreground: 26 20% 15%;
+    --primary: 35 42% 48%;          /* Muted champagne gold #AE8447 */
+    --primary-foreground: 36 40% 99%;
+    --secondary: 33 28% 92%;        /* Soft beige */
+    --secondary-foreground: 26 20% 18%;
+    --muted: 34 26% 93%;
+    --muted-foreground: 27 11% 42%;
+    --accent: 352 28% 88%;          /* Soft dusty rose blush */
+    --accent-foreground: 26 20% 15%;
+    --destructive: 0 65% 48%;
+    --destructive-foreground: 0 0% 99%;
+    --border: 33 22% 87%;
+    --input: 33 22% 84%;
+    --ring: 35 42% 48%;
+    /* Deep espresso foundation for announcement bar, hero scrim & footer */
+    --espresso: 24 22% 13%;
+    --espresso-foreground: 36 35% 95%;
+    /* Alias kept for existing utilities */
+    --navy: 24 22% 13%;
+    --navy-foreground: 36 35% 95%;
+    /* Brand accent palette */
+    --champagne: 36 46% 78%;
+    --rose: 350 30% 66%;
+    --sticker-blue: 35 42% 48%;
+    --sticker-amber: 36 52% 60%;
+    --sticker-green: 145 25% 42%;
+    --sticker-red: 350 38% 58%;
+    --sticker-purple: 24 22% 24%;
+    --chart-1: 35 42% 48%;
+    --chart-2: 350 30% 66%;
+    --chart-3: 145 25% 42%;
+    --chart-4: 24 22% 35%;
+    --chart-5: 36 46% 70%;
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 24 18% 9%;
+    --foreground: 36 28% 94%;
+    --card: 24 16% 12%;
+    --card-foreground: 36 28% 94%;
+    --popover: 24 16% 12%;
+    --popover-foreground: 36 28% 94%;
+    --primary: 36 48% 60%;
+    --primary-foreground: 24 22% 10%;
+    --secondary: 24 14% 17%;
+    --secondary-foreground: 36 28% 94%;
+    --muted: 24 14% 16%;
+    --muted-foreground: 30 12% 60%;
+    --accent: 350 20% 22%;
+    --accent-foreground: 36 28% 94%;
+    --destructive: 0 68% 54%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 12% 21%;
+    --input: 24 12% 23%;
+    --ring: 36 48% 60%;
+    --espresso: 24 22% 8%;
+    --espresso-foreground: 36 35% 95%;
+    --navy: 24 22% 8%;
+    --navy-foreground: 36 35% 95%;
+    --chart-1: 36 48% 60%;
+    --chart-2: 350 34% 68%;
+    --chart-3: 145 28% 48%;
+    --chart-4: 33 28% 55%;
+    --chart-5: 36 46% 75%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply overflow-x-hidden;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+  html body[data-scroll-locked] {
+    overflow: clip !important;
+    margin-right: 0 !important;
+  }
+  html .right-scroll-bar-position {
+    right: 0 !important;
+  }
+  html .width-before-scroll-bar {
+    margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--muted-foreground) / 0.08) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 800px 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+
+  @keyframes heroProgress {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+}
